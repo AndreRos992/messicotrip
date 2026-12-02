@@ -208,6 +208,9 @@
   .next-stop .ns-label{font-size:.68rem;font-weight:700;color:var(--teal-deep);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px;}
   .next-stop .ns-route{font-size:.92rem;font-weight:700;color:var(--ink);}
   .next-stop .ns-mode{font-size:.82rem;color:#5D6E76;margin-top:2px;}
+  .next-stop .ns-steps{list-style:none;margin:8px 0 0;padding:0;font-size:.85rem;color:var(--ink);}
+  .next-stop .ns-steps li{margin-bottom:5px;}
+  .next-stop .ns-steps li:last-child{margin-bottom:0;}
 
   .arrival-card{
     margin-bottom:14px;padding:12px 14px;border-radius:var(--radius-m);
@@ -225,6 +228,22 @@
   .lodging-name{font-size:.98rem;font-weight:700;color:var(--teal-deep);margin-bottom:6px;}
   .lodging-line{font-size:.88rem;color:var(--ink);margin-bottom:4px;}
   .lodging-line strong{color:var(--teal-deep);}
+
+  .pay-card{
+    margin-top:8px;padding:12px 14px;border-radius:var(--radius-m);
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);
+  }
+  .pay-title{font-size:.85rem;font-weight:700;color:var(--clay-deep);margin-bottom:8px;}
+  .pay-row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding:5px 0;border-bottom:1px solid var(--sand-deep);font-size:.86rem;
+  }
+  .pay-row:last-of-type{border-bottom:none;}
+  .pay-label{color:#5D6E76;}
+  .pay-val{font-weight:600;color:var(--ink);text-align:right;}
+  .pay-val.pay-amount{color:var(--teal-deep);font-size:.95rem;font-weight:700;}
+  .pay-note{margin-top:8px;padding:8px 10px;border-radius:var(--radius-s);background:rgba(217,164,65,.16);font-size:.8rem;color:var(--ink);}
+
 
   .day-plan{margin-bottom:18px;}
   .day-plan:last-child{margin-bottom:0;}
@@ -257,6 +276,36 @@
   .flight-times{font-size:.9rem;color:var(--ink);margin-top:2px;}
   .flight-times strong{color:var(--teal-deep);}
   .flight-note{font-size:.78rem;color:#5D6E76;margin-top:2px;font-style:italic;}
+
+  .info-card{
+    background:var(--sand-deep);border:1px solid var(--line);border-radius:var(--radius-m);
+    padding:12px 14px;margin-bottom:10px;
+  }
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .info-title{font-size:.8rem;font-weight:700;color:var(--teal-deep);margin-bottom:4px;}
+  .info-main{font-size:.98rem;font-weight:700;color:var(--ink);}
+  .info-line{font-size:.86rem;color:var(--ink);margin-top:3px;}
+  .info-line strong{color:var(--teal-deep);}
+  .info-alert{background:rgba(217,164,65,.18);border-color:var(--gold);}
+  .call-link{
+    display:block;font-size:1.3rem;font-weight:700;color:var(--clay-deep);
+    text-decoration:none;margin:2px 0 4px;
+  }
+
+  .booked-card{
+    background:var(--sand-deep);border:1px solid var(--line);border-left:4px solid var(--teal);
+    border-radius:var(--radius-m);padding:12px 14px;margin-bottom:6px;
+  }
+  .booked-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .booked-title{font-size:.98rem;font-weight:700;color:var(--teal-deep);}
+  .booked-badge{
+    display:inline-block;margin:6px 0 8px;padding:3px 10px;border-radius:12px;
+    background:var(--teal);color:#fff;font-size:.72rem;font-weight:700;
+  }
+  .booked-card .info-line{margin-top:3px;}
+  .booked-highlights{list-style:none;margin:8px 0 0;padding:0;font-size:.86rem;color:var(--ink);}
+  .booked-highlights li{margin-bottom:3px;}
+
 
   .subtabbar{display:flex;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px;margin-bottom:14px;}
   .subtabbar button{flex:1;border:none;background:none;padding:8px 4px;border-radius:16px;font-size:.82rem;color:var(--ink);}
@@ -453,11 +502,11 @@
           </div>
 
           <div class="flight-card">
-            <div class="flight-card-title">🛫 Volo Interno — 08/01/2027</div>
+            <div class="flight-card-title">✈️ Volo Interno — 08/01/2027</div>
             <div class="flight-leg">
-              <div class="flight-route">Cancún → Città del Messico</div>
-              <div class="flight-airline">Ancora da acquistare</div>
-              <div class="flight-note">Coerente con il check-out di Bacalar la mattina dell'8/1.</div>
+              <div class="flight-route">Cancún (CUN) → Città del Messico (CDMX)</div>
+              <div class="flight-airline">Volaris <strong>105</strong></div>
+              <div class="flight-times"><strong>21:55</strong> → <strong>23:20</strong></div>
             </div>
           </div>
 
@@ -488,13 +537,59 @@
         <summary><div class="acc-title"><strong>Autonoleggio</strong><span>Ritiro, riconsegna, assicurazione</span></div>
           <svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
         <div class="acc-body">
-          <div class="field"><label>Società di noleggio</label><div class="val">Fasttour — riferimento/prenotazione: PG Davide</div></div>
-          <div class="field"><label>Ritiro</label><div class="val">[Luogo, data, ora — da confermare]</div></div>
-          <div class="field"><label>Riconsegna</label><div class="val">[Luogo, data, ora — da confermare]</div></div>
-          <div class="field"><label>Tipo di auto</label><div class="val">[Categoria veicolo prenotata]</div></div>
-          <div class="field"><label>Assicurazione</label><div class="val">[Coperture incluse / franchigia]</div></div>
+          <div class="info-card">
+            <div class="info-title">📝 Prenotazione</div>
+            <div class="info-main">291/26</div>
+            <div class="info-line">🏢 Società di noleggio: <strong>Fasttour</strong></div>
+            <div class="info-line">Riferimento: <strong>PG Davide</strong></div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="info-title">🚗 Veicolo</div>
+              <div class="info-line">SUV tipo <strong>Chevrolet Equinox 2.4</strong></div>
+            </div>
+            <div class="info-card">
+              <div class="info-title">👥 Passeggeri</div>
+              <div class="info-main">4</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-title">📍 Ritiro</div>
+            <div class="info-main">Terminal Ultramar</div>
+            <div class="info-line">📅 <strong>03/01/2027</strong></div>
+            <div class="info-line">🕒 Orario: <strong>da definire</strong></div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-title">📍 Riconsegna</div>
+            <div class="info-main">Aeroporto di Cancún</div>
+            <div class="info-line">📅 <strong>08/01/2027</strong></div>
+            <div class="info-line">🕒 Ore <strong>19:30</strong></div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-title">🛡️ Assicurazione</div>
+            <div class="info-line">✅ RC</div>
+            <div class="info-line">✅ Kasko</div>
+            <div class="info-line">✅ Nessuna franchigia</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-title">📄 Documenti richiesti</div>
+            <div class="info-line">• Patente</div>
+            <div class="info-line">• Carta di credito intestatario</div>
+            <div class="info-line">• Passaporto</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-title">📅 Durata noleggio</div>
+            <div class="info-main">03/01/2027 → 08/01/2027</div>
+            <div class="info-line">(6 giorni)</div>
+          </div>
+
           <div class="field"><label>Assistenza stradale</label><div class="val">[Numero da chiamare in caso di guasto/incidente]</div></div>
-          <div class="field"><label>Documenti richiesti</label><div class="val">Patente + carta di credito intestatario + passaporto</div></div>
         </div>
       </details>
 
@@ -529,8 +624,19 @@
         <summary><div class="acc-title"><strong>Salute e Assicurazione</strong><span>Polizza, vaccinazioni, farmaci</span></div>
           <svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
         <div class="acc-body">
-          <div class="field"><label>Assicurazione viaggio</label><div class="val">[Compagnia + numero polizza]</div></div>
-          <div class="field"><label>Numero emergenza assicurazione</label><div class="val">[Numero da chiamare 24h]</div></div>
+          <div class="info-card">
+            <div class="info-title">🏥 Compagnia</div>
+            <div class="info-main">INTERMUNDIAL</div>
+          </div>
+          <div class="info-card">
+            <div class="info-title">📄 Numero polizza</div>
+            <div class="info-main">ITC10-S26-01C1</div>
+          </div>
+          <div class="info-card info-alert">
+            <div class="info-title">☎️ Assistenza 24/7</div>
+            <a class="call-link" href="tel:+390282954961">+39 0282954961</a>
+            <div class="info-line">Tocca il numero per chiamare</div>
+          </div>
           <div class="field"><label>Farmaci personali</label><div class="val">[Elenco farmaci da portare]</div></div>
           <div class="field"><label>Vaccinazioni consigliate</label><div class="val">[Da verificare con ASL/medico viaggiatore]</div></div>
         </div>
@@ -710,7 +816,7 @@
     {date:new Date(2027,0,5),   city:"Mérida",         label:"Notte 2/2",     note:"Mercati, hacienda o escursione facoltativa."},
     {date:new Date(2027,0,6),   city:"Bacalar",        label:"Notte 1/2",     note:"Check-in Hotel My Love Bacalar Lagoon Front."},
     {date:new Date(2027,0,7),   city:"Bacalar",        label:"Notte 2/2",     note:"Tour in barca sulla laguna."},
-    {date:new Date(2027,0,8),   city:"Città del Messico", label:"Giorno 1",   note:"Check-out Bacalar la mattina, trasferimento a Cancún e volo interno per CDMX (8/1 — da acquistare)."},
+    {date:new Date(2027,0,8),   city:"Città del Messico", label:"Giorno 1",   note:"Check-out Bacalar la mattina, trasferimento all'aeroporto di Cancún e volo Volaris 105 (21:55 → 23:20) per CDMX. Check-in serale presso Hotel El Salvador."},
     {date:new Date(2027,0,9),   city:"Città del Messico", label:"Giorno 2",   note:"Centro Storico: Zócalo, Palacio de Bellas Artes."},
     {date:new Date(2027,0,10),  city:"Città del Messico", label:"Giorno 3",   note:"Roma-Condesa o Coyoacán / Frida Kahlo."},
     {date:new Date(2027,0,11),  city:"Città del Messico", label:"Partenza",   note:"Ultime ore in città. Volo di ritorno IB0312 CDMX→Madrid 00:05 (notte tra 11 e 12/01), poi IB0981 Madrid→Napoli 19:55."}
@@ -719,11 +825,13 @@
   var cities = [
     {key:"islamujeres", name:"Isla Mujeres", emoji:"🏝️", dateRange:"31/12/2026 → 03/01/2027", nights:"3 notti", overview:"Isola caraibica rilassata, ideale per spiaggia e snorkeling. Prima tappa del viaggio.",
       lodging:{name:"Hotel Belmar", address:null, checkin:"31/12/2026", checkout:"03/01/2027", query:"Hotel Belmar, Isla Mujeres"},
+      payment:{dateLabel:"Data pagamento", date:"27/12/2026", methodIcon:"💳", methodLabel:"Metodo", method:"Carta Andrea", eur:568.09},
       arrivalSteps:["Aeroporto di Cancún","Trasferimento a Puerto Juárez","⛴️ Traghetto Ultramar","🏨 Hotel Belmar"],
       fare:[{t:"Playa Norte",d:"il mare più bello dell'isola",q:"Playa Norte, Isla Mujeres"},
             {t:"Punta Sur",d:"il punto panoramico dell'isola",q:"Punta Sur, Isla Mujeres"},
-            {t:"MUSA",d:"museo subacqueo, ottimo per lo snorkeling",q:"MUSA Museo Subacuático de Arte, Isla Mujeres"},
-            {t:"Escursione a Isla Contoy",d:"riserva naturale protetta, escursione in giornata: ottima per snorkeling, spiagge incontaminate e osservazione della fauna",q:"Isla Contoy"}],
+            {t:"MUSA",d:"museo subacqueo, ottimo per lo snorkeling",q:"MUSA Museo Subacuático de Arte, Isla Mujeres"}],
+      booked:{date:"02/01/2027", title:"Escursione a Isla Contoy", time:"08:40", operator:"ISLA MUJERES TRIPS", cost:"90 USD a persona", q:"Isla Contoy",
+              highlights:["🌴 Parco Nazionale Isla Contoy","🤿 Snorkeling","🐠 Barriera corallina","☀️ Escursione giornata intera"]},
       mangiare:[{t:"Chiringuiti costa est",d:"raggiungibili in golf cart",q:"restaurants east coast Isla Mujeres"},
                 {t:"Mercato locale",d:"per frutta fresca",q:"Mercado Municipal, Isla Mujeres"},
                 {t:"Mango Café",d:"ottimo per colazioni e brunch",q:"Mango Café, Isla Mujeres"},
@@ -739,6 +847,7 @@
       nextStop:{to:"Valladolid", mode:"🚗 Traghetto + auto"}},
     {key:"valladolid", name:"Valladolid", emoji:"⛪", dateRange:"03/01/2027 → 04/01/2027", nights:"1 notte", overview:"Cittadina coloniale, base perfetta per i cenotes dello Yucatán.",
       lodging:{name:"Casa Sílice Guesthouse", address:null, checkin:"03/01/2027", checkout:"04/01/2027", query:"Casa Sílice Guesthouse, Valladolid"},
+      payment:{methodIcon:"💵", methodLabel:"Metodo", method:"Pagamento in contanti", eur:65.67, mxn:1405.61},
       fare:[{t:"Cenote Zací",d:"proprio dentro il centro città",q:"Cenote Zací, Valladolid"},
             {t:"Calzada de los Frailes",d:"la strada coloniale più fotogenica",q:"Calzada de los Frailes, Valladolid"},
             {t:"Cenote Oxman",d:"cenote a cielo aperto con altalena sull'acqua, dentro una hacienda",q:"Cenote Oxman, Valladolid"},
@@ -754,6 +863,7 @@
       nextStop:{to:"Mérida", mode:"🚗 Circa 2 ore"}},
     {key:"merida", name:"Mérida", emoji:"🏛️", dateRange:"04/01/2027 → 06/01/2027", nights:"2 notti", overview:"Capitale culturale dello Yucatán, elegante e vivace.",
       lodging:{name:"Hotel Boutique La Mision De Fray Diego", address:null, checkin:"04/01/2027", checkout:"06/01/2027", query:"Hotel Boutique La Mision De Fray Diego, Mérida"},
+      payment:{methodIcon:"💵", methodLabel:"Metodo principale", method:"Pagamento in contanti", eur:214.65, mxn:4594.40, note:"Possibilità di pagamento anticipato online con Carta Andrea."},
       fare:[{t:"Paseo de Montejo",d:"il viale elegante della città",q:"Paseo de Montejo, Mérida"},
             {t:"Mercado Lucas de Gálvez",d:"il grande mercato coperto",q:"Mercado Lucas de Gálvez, Mérida"},
             {t:"Cenotes di Cuzamá",d:"escursione in carretto su rotaie",q:"Cenotes Cuzamá"},
@@ -772,6 +882,7 @@
       nextStop:{to:"Bacalar", mode:"🚗 Circa 4 ore"}},
     {key:"bacalar", name:"Bacalar", emoji:"💠", dateRange:"06/01/2027 → 08/01/2027", nights:"2 notti", overview:"La Laguna dei Sette Colori: acque turchesi e atmosfera rilassata.",
       lodging:{name:"Hotel My Love Bacalar Lagoon Front", address:null, checkin:"06/01/2027", checkout:"08/01/2027", query:"Hotel My Love Bacalar Lagoon Front"},
+      payment:{dateLabel:"Data pagamento", date:"28/12/2026", methodIcon:"💳", methodLabel:"Metodo", method:"Carta Maria", eur:427.60},
       fare:[{t:"Tour in barca sulla laguna",d:"Canal de los Piratas, Cenote Azul",q:"Canal de los Piratas, Bacalar"},
             {t:"Molo del centro",d:"il punto migliore per il tramonto",q:"Malecón de Bacalar"},
             {t:"Los Rápidos Bacalar",d:"canale naturale con corrente, ideale per relax e bagno: una delle attrazioni più note della laguna",q:"Los Rápidos, Bacalar"},
@@ -782,9 +893,13 @@
       trasporti:"Centro piccolo, percorribile a piedi; tour in barca da prenotare in loco o online.",
       sapere:["I colori migliori della laguna si vedono generalmente tra le 11:00 e le 15:00, quando il sole è più alto.",
               "Prenotare il tour in barca già il primo giorno se il meteo è incerto."],
-      nextStop:{to:"Città del Messico", mode:"🚗 Circa 4h30 fino a Cancún, poi ✈️ volo interno"}},
+      nextStop:{to:"Città del Messico", mode:"📅 08/01/2027", steps:[
+        "🚗 Trasferimento Bacalar → Aeroporto di Cancún (circa 4h30)",
+        "✈️ Volo Volaris 105 — Cancún 21:55 → Città del Messico 23:20",
+        "🏨 Check-in serale presso Hotel El Salvador"]}},
     {key:"cdmx", name:"Città del Messico", emoji:"🏙️", dateRange:"08/01/2027 → 11/01/2027", nights:"4 giorni", overview:"Metropoli immensa: arte, storia e gastronomia ad ogni angolo.",
       lodging:{name:"Hotel El Salvador", address:null, checkin:"08/01/2027", checkout:"12/01/2027", query:"Hotel El Salvador, Ciudad de México"},
+      payment:{dateLabel:"Data addebito", date:"05/01/2027", methodIcon:"💳", methodLabel:"Metodo", method:"Carta Andrea", eur:304.83, mxn:6524.70},
       fareByDay:[
         {date:"09/01/2027", label:"Giorno 1", blocks:[
           {time:"Mattina", items:[
@@ -950,6 +1065,17 @@
     for(var i=1;i<=5;i++){ s += '<span class="'+(i<=n?'on':'off')+'">★</span>'; }
     return '<span class="stars" role="img" aria-label="Valutazione '+n+' su 5">'+s+'</span>';
   }
+  function bookedHtml(b){
+    return '<div class="day-plan-header">📅 '+b.date+'</div>'+
+      '<div class="booked-card">'+
+        '<div class="booked-head"><span class="booked-title">🏝️ '+b.title+'</span>'+mapBtn(b.q)+'</div>'+
+        '<span class="booked-badge">✅ Escursione prenotata</span>'+
+        '<div class="info-line">🕣 Partenza: <strong>'+b.time+'</strong></div>'+
+        '<div class="info-line">🏢 Operatore: <strong>'+b.operator+'</strong></div>'+
+        '<div class="info-line">💵 Costo: <strong>'+b.cost+'</strong></div>'+
+        '<ul class="booked-highlights">'+b.highlights.map(function(h){ return '<li>'+h+'</li>'; }).join("")+'</ul>'+
+      '</div>';
+  }
   function lodgingHtml(l){
     var addr = l.address ? '<div class="lodging-line">📍 '+l.address+'</div>' : '';
     return '<div class="lodging-card">'+
@@ -1059,7 +1185,8 @@
         : c.fare.map(function(x){return x.t+" "+x.d;}).join(" ");
       var mangiareTxt = c.mangiare.map(function(x){return x.t+" "+x.d;}).join(" ");
       var sapereTxt = c.sapere.join(" ");
-      d.setAttribute("data-search", (c.name+" "+c.overview+" "+c.lodging.name+" "+fareTxt+" "+mangiareTxt+" "+sapereTxt).toLowerCase());
+      var bookedTxt = c.booked ? c.booked.title+" "+c.booked.operator+" "+c.booked.highlights.join(" ")+" prenotata" : "";
+      d.setAttribute("data-search", (c.name+" "+c.overview+" "+c.lodging.name+" "+fareTxt+" "+bookedTxt+" "+mangiareTxt+" "+sapereTxt).toLowerCase());
       var subId = "city-sub-"+idx;
       var alloggioRow = lodgingHtml(c.lodging);
       var fareList = c.fareByDay
@@ -1076,13 +1203,15 @@
         : '<ul>'+c.fare.map(function(x){
             return '<li><div class="place-row"><span class="place-text"><strong>'+x.t+'</strong> — '+x.d+'</span>'+mapBtn(x.q)+'</div></li>';
           }).join("")+'</ul>';
+      if(c.booked) fareList = bookedHtml(c.booked)+'<div class="block-label">Altre attività opzionali</div>'+fareList;
       var mangiareList = '<ul>'+c.mangiare.map(function(x){
         return '<li><div class="place-row"><span class="place-text"><strong>'+x.t+'</strong> — '+x.d+'</span>'+mapBtn(x.q)+'</div></li>';
       }).join("")+'</ul>';
       var sapereList = '<ul>'+c.sapere.map(function(s){ return '<li>'+s+'</li>'; }).join("")+'</ul>';
       var nextStopHtml = c.nextStop.final
         ? '<div class="next-stop"><div class="ns-label">📍 Fine del viaggio</div><div class="ns-mode">'+c.nextStop.mode+'</div></div>'
-        : '<div class="next-stop"><div class="ns-label">📍 Prossima tappa</div><div class="ns-route">'+c.name+' → '+c.nextStop.to+'</div><div class="ns-mode">'+c.nextStop.mode+'</div></div>';
+        : '<div class="next-stop"><div class="ns-label">📍 Prossima tappa</div><div class="ns-route">'+c.name+' → '+c.nextStop.to+'</div><div class="ns-mode">'+c.nextStop.mode+'</div>'+
+          (c.nextStop.steps ? '<ul class="ns-steps">'+c.nextStop.steps.map(function(s){ return '<li>'+s+'</li>'; }).join("")+'</ul>' : '')+'</div>';
       var arrivalHtml = c.arrivalSteps
         ? '<div class="arrival-card"><div class="ns-label">✈️ Arrivo</div><div class="arrival-steps">'+
             c.arrivalSteps.map(function(s,i){
@@ -1155,10 +1284,23 @@
   }
 
   /* ---------------- RENDER: PRENOTAZIONI ALLOGGI (riepilogo) ---------------- */
+  function fmtNum(n){
+    var parts = n.toFixed(2).split(".");
+    return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + parts[1];
+  }
+  function paymentHtml(p){
+    var rows = '';
+    if(p.date) rows += '<div class="pay-row"><span class="pay-label">📅 '+p.dateLabel+'</span><span class="pay-val">'+p.date+'</span></div>';
+    rows += '<div class="pay-row"><span class="pay-label">'+p.methodIcon+' '+p.methodLabel+'</span><span class="pay-val">'+p.method+'</span></div>';
+    rows += '<div class="pay-row"><span class="pay-label">💶 Importo</span><span class="pay-val pay-amount">'+fmtNum(p.eur)+' €</span></div>';
+    if(p.mxn) rows += '<div class="pay-row"><span class="pay-label">🇲🇽 Importo in MXN</span><span class="pay-val">'+fmtNum(p.mxn)+' MXN</span></div>';
+    if(p.note) rows += '<div class="pay-note">ℹ️ <strong>Nota:</strong> '+p.note+'</div>';
+    return '<div class="pay-card"><div class="pay-title">💳 Dettagli Pagamento</div>'+rows+'</div>';
+  }
   function renderLodging(){
     var box = document.getElementById("lodgingBody");
     box.innerHTML = cities.map(function(c){
-      return '<div class="field"><label>'+c.name+' — '+c.dateRange+' ('+c.nights+')</label>'+lodgingHtml(c.lodging)+'</div>';
+      return '<div class="field"><label>'+c.name+' — '+c.dateRange+' ('+c.nights+')</label>'+lodgingHtml(c.lodging)+paymentHtml(c.payment)+'</div>';
     }).join("");
   }
 
