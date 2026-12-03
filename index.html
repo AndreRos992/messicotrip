@@ -104,13 +104,6 @@
   }
   .quick-grid button strong{display:block;font-size:.9rem;color:var(--teal-deep);margin-bottom:2px;}
 
-  .mini-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin:0 -2px;}
-  .mini-strip .stop{
-    flex:0 0 auto;min-width:64px;text-align:center;padding:8px 6px;border-radius:var(--radius-s);
-    background:var(--sand-deep);font-size:.72rem;color:var(--ink);border:1px solid var(--line);
-  }
-  .mini-strip .stop.here{background:var(--clay);color:#fff;border-color:var(--clay-deep);font-weight:700;}
-
   /* Accordion */
   details.acc{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius-m);
@@ -385,14 +378,6 @@
   }
   .routestep.here .dot{background:var(--clay);border-color:var(--clay-deep);box-shadow:0 0 0 4px rgba(181,80,45,.18);}
   .routestep.here .rbody strong{color:var(--clay-deep);}
-  .route-timeline{display:flex;overflow-x:auto;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--sand-deep);}
-  .route-timeline .tstop{
-    flex:0 0 auto;text-align:center;font-size:.68rem;color:#5D6E76;
-    min-width:56px;padding:4px 2px;
-  }
-  .route-timeline .tstop strong{display:block;font-size:.72rem;color:var(--ink);}
-  .route-timeline .tstop.here{color:var(--clay-deep);}
-  .route-timeline .tstop.here strong{color:var(--clay-deep);}
 
   #backtop{
     position:fixed;right:14px;bottom:20px;z-index:55;
@@ -449,8 +434,6 @@
         <h3 style="margin-bottom:10px;">Il percorso</h3>
         <div id="routeMap"></div>
       </div>
-
-      <div class="mini-strip" id="miniStrip"></div>
 
       <div class="quick-grid">
         <button data-goto="partire">🧳<strong>Prima di Partire</strong>Documenti e prenotazioni</button>
@@ -1120,17 +1103,6 @@
         '</div>';
       wrap.appendChild(row);
     });
-
-    var tl = document.createElement("div");
-    tl.className = "route-timeline";
-    routeStops.forEach(function(st){
-      var isHere = tripActive && st.dates.some(function(d){ return sameDay(d, today); });
-      var t = document.createElement("div");
-      t.className = "tstop"+(isHere?" here":"");
-      t.innerHTML = '<strong>'+st.name+'</strong>'+st.sub;
-      tl.appendChild(t);
-    });
-    wrap.appendChild(tl);
   }
 
   /* ---------------- RENDER: HOME ---------------- */
@@ -1154,17 +1126,6 @@
     }
     box.innerHTML = html;
     renderRouteMap(today, tripActive);
-
-    var strip = document.getElementById("miniStrip");
-    strip.innerHTML = "";
-    var seen = {};
-    itinerary.forEach(function(it){
-      if(seen[it.city]) return; seen[it.city]=true;
-      var div = document.createElement("div");
-      div.className = "stop"+(!(today<TRIP_START||today>TRIP_END) && sameDay(it.date,today) ? " here":"");
-      div.textContent = it.city;
-      strip.appendChild(div);
-    });
   }
 
   /* ---------------- RENDER: ITINERARIO ---------------- */
