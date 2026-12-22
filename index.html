@@ -241,6 +241,11 @@
   .day-plan{margin-bottom:12px;}
   .day-plan ul{margin:2px 0 4px;}
   .day-plan li{margin-bottom:2px;}
+  .svc{margin:4px 0 2px;font-size:.8rem;}
+  .svc summary{cursor:pointer;font-weight:700;color:var(--teal-deep);padding:2px 0;}
+  .day-plan .svc ul{list-style:none;padding-left:0;margin:2px 0 2px;}
+  .day-plan .svc li{position:relative;padding-left:16px;margin-bottom:2px;}
+  .day-plan .svc li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700;}
   .day-transport{font-size:.8rem;font-weight:600;color:#5D6E76;margin-top:2px;}
   .booked-time{
     display:inline-block;margin:2px 0 3px;padding:2px 8px;border-radius:10px;
@@ -806,8 +811,8 @@
     {date:new Date(2027,0,6),   city:"Bacalar",        label:"Notte 1/2",     note:"Check-in Hotel My Love Bacalar Lagoon Front."},
     {date:new Date(2027,0,7),   city:"Bacalar",        label:"Notte 2/2",     note:"Tour in barca sulla laguna."},
     {date:new Date(2027,0,8),   city:"Città del Messico", label:"Giorno 1",   note:"Check-out Bacalar la mattina, trasferimento all'aeroporto di Cancún e volo Volaris 105 (21:55 → 23:20) per CDMX. Check-in serale presso Hotel El Salvador."},
-    {date:new Date(2027,0,9),   city:"Città del Messico", label:"Giorno 2",   note:"Teotihuacán e Guadalupe: Basilica di Guadalupe, Teotihuacán, Museo Nazionale di Antropologia. Guida e trasporto privato."},
-    {date:new Date(2027,0,10),  city:"Città del Messico", label:"Giorno 3",   note:"Coyoacán e Xochimilco: UNAM, Casa Azul (ore 12:00, biglietti acquistati), Anahuacalli, barca a Xochimilco. Guida e trasporto privato."},
+    {date:new Date(2027,0,9),   city:"Città del Messico", label:"Giorno 2",   note:"Guadalupe, Teotihuacán e Antropologia: Basilica di Guadalupe, Piramidi di Teotihuacán, Museo Nazionale di Antropologia. Trasporto privato e guida in italiano."},
+    {date:new Date(2027,0,10),  city:"Città del Messico", label:"Giorno 3",   note:"Coyoacán, Frida Kahlo e Xochimilco: UNAM, Casa Azul (🎟️ 12:00 · biglietti acquistati), Anahuacalli, barca a Xochimilco. Trasporto privato e guida in italiano."},
     {date:new Date(2027,0,11),  city:"Città del Messico", label:"Partenza",   note:"Centro storico con visita guidata a piedi. Volo di ritorno IB0312 CDMX→Madrid 00:05 (notte tra 11 e 12/01), poi IB0981 Madrid→Napoli 19:55."}
   ];
 
@@ -871,7 +876,7 @@
       nextStop:{to:"Bacalar", mode:"🚗 Circa 4 ore"}},
     {key:"bacalar", name:"Bacalar", emoji:"💠", dateRange:"06/01/2027 → 08/01/2027", nights:"2 notti", overview:"La Laguna dei Sette Colori: acque turchesi e atmosfera rilassata.",
       lodging:{name:"Hotel My Love Bacalar Lagoon Front", address:null, checkin:"06/01/2027", checkout:"08/01/2027", query:"Hotel My Love Bacalar Lagoon Front"},
-      payment:{dateLabel:"Data pagamento", date:"28/12/2026", methodIcon:"💳", methodLabel:"Metodo", method:"Carta Maria", eur:427.60},
+      payment:{dateLabel:"Data pagamento", date:"28/12/2026", methodIcon:"💳", methodLabel:"Metodo", method:"Carta Davide", eur:427.60},
       fare:[{t:"Tour in barca sulla laguna",d:"Canal de los Piratas, Cenote Azul",q:"Canal de los Piratas, Bacalar"},
             {t:"Molo del centro",d:"il punto migliore per il tramonto",q:"Malecón de Bacalar"},
             {t:"Los Rápidos Bacalar",d:"canale naturale con corrente, ideale per relax e bagno: una delle attrazioni più note della laguna",q:"Los Rápidos, Bacalar"},
@@ -890,26 +895,48 @@
       lodging:{name:"Hotel El Salvador", address:null, checkin:"08/01/2027", checkout:"12/01/2027", query:"Hotel El Salvador, Ciudad de México"},
       payment:{dateLabel:"Data addebito", date:"05/01/2027", methodIcon:"💳", methodLabel:"Metodo", method:"Carta Andrea", eur:304.83, mxn:6524.70},
       fareByDay:[
-        {date:"09/01/2027", label:"Teotihuacán e Guadalupe", transport:"🚐 Guida e trasporto privato", items:[
+        {date:"09/01/2027", label:"Guadalupe, Teotihuacán e Antropologia", items:[
           {t:"Basilica di Guadalupe", q:"Basílica de Guadalupe, Ciudad de México"},
-          {t:"Sito archeologico di Teotihuacán", q:"Teotihuacan, México"},
+          {t:"Piramidi di Teotihuacán", q:"Teotihuacan, México"},
           {t:"Museo Nazionale di Antropologia", q:"Museo Nacional de Antropología, Ciudad de México"}
-        ]},
-        {date:"10/01/2027", label:"Coyoacán e Xochimilco", transport:"🚐 Guida e trasporto privato", items:[
-          {t:"Stadio Olimpico UNAM", q:"Estadio Olímpico Universitario, Ciudad de México"},
+        ], services:[
+          "Trasporto privato per tutta la giornata",
+          "Guida in italiano",
+          "Visita alla Basilica di Guadalupe",
+          "Visita a un negozio di artigianato a Teotihuacán",
+          "Degustazione di tequila, mezcal e pulque",
+          "Ingresso e visita guidata alle piramidi di Teotihuacán",
+          "Sosta pranzo in ristorante buffet",
+          "Ingresso e visita guidata al Museo Nazionale di Antropologia"
+        ], note:"Il prezzo del pranzo a buffet NON è incluso."},
+        {date:"10/01/2027", label:"Coyoacán, Frida Kahlo e Xochimilco", items:[
+          {t:"Stadio Olimpico Universitario UNAM", q:"Estadio Olímpico Universitario, Ciudad de México"},
           {t:"Biblioteca Centrale UNAM", q:"Biblioteca Central UNAM, Ciudad de México"},
           {t:"Quartiere di Coyoacán", q:"Coyoacán, Ciudad de México"},
-          {t:"Casa Azul - Frida Kahlo", q:"Museo Frida Kahlo, Ciudad de México", booked:"🎟️ Ore 12:00 - Biglietti acquistati"},
-          {t:"Museo Anahuacalli - Diego Rivera", q:"Museo Anahuacalli, Ciudad de México"},
+          {t:"Museo Frida Kahlo - Casa Azul", q:"Museo Frida Kahlo, Ciudad de México", booked:"🎟️ 12:00 · Biglietti acquistati"},
+          {t:"Museo Anahuacalli di Diego Rivera", q:"Museo Anahuacalli, Ciudad de México"},
           {t:"Giro in barca a Xochimilco", q:"Embarcadero Xochimilco, Ciudad de México"}
-        ]},
+        ], services:[
+          "Trasporto privato per tutta la giornata",
+          "Guida in italiano",
+          "Visita allo Stadio Olimpico UNAM",
+          "Visita alla Biblioteca Centrale UNAM",
+          "Passeggiata nel quartiere di Coyoacán",
+          "Degustazione di caffè, churros e cioccolato",
+          "Visita al Museo Frida Kahlo",
+          "Visita al Museo Anahuacalli",
+          "Giro in barca a Xochimilco della durata di 1 ora"
+        ], note:"I biglietti della Casa Azul sono stati acquistati separatamente e non devono essere conteggiati nel costo del tour."},
         {date:"11/01/2027", label:"Centro storico", transport:"🚶 Visita guidata a piedi", items:[
-          {t:"Palacio de Bellas Artes", q:"Palacio de Bellas Artes, Ciudad de México"},
+          {t:"Palacio de Bellas Artes (visita panoramica)", q:"Palacio de Bellas Artes, Ciudad de México"},
           {t:"Casa de los Azulejos", q:"Casa de los Azulejos, Ciudad de México"},
           {t:"Zócalo", q:"Zócalo, Ciudad de México"},
-          {t:"Cattedrale Metropolitana", q:"Catedral Metropolitana, Ciudad de México"},
+          {t:"Catedral Metropolitana", q:"Catedral Metropolitana, Ciudad de México"},
           {t:"Templo Mayor", q:"Templo Mayor, Ciudad de México"},
           {t:"Murales di Diego Rivera", q:"Murales Diego Rivera, Ciudad de México"}
+        ], services:[
+          "Guida in italiano",
+          "Percorso a piedi nel centro storico"
         ]}
       ],
       fareCost:{title:"💰 TOUR CITTÀ DEL MESSICO", main:"187,50 USD a persona | 3 giorni", total:"Totale gruppo: 750 USD (4 persone)", note:"I biglietti Casa Azul sono stati acquistati separatamente."},
@@ -1105,7 +1132,7 @@
       d.id = "city-acc-"+c.key;
       var fareTxt = c.fareByDay
         ? c.fareByDay.map(function(day){
-            return day.date+" "+day.label+" "+day.transport+" "+day.items.map(function(it){return it.t+" "+(it.booked||"");}).join(" ");
+            return day.date+" "+day.label+" "+(day.transport||"")+" "+day.items.map(function(it){return it.t+" "+(it.booked||"");}).join(" ")+" "+(day.services||[]).join(" ")+" "+(day.note||"");
           }).join(" ")+" "+c.fareCost.title+" "+c.fareCost.main+" "+c.fareCost.total
         : c.fare.map(function(x){return x.t+" "+x.d;}).join(" ");
       var mangiareTxt = c.mangiare.map(function(x){return x.t+" "+x.d;}).join(" ");
@@ -1121,7 +1148,13 @@
               return '<li><div class="place-row"><span class="place-text">'+it.t+'</span>'+mapBtn(it.q)+'</div>'+
                 (it.booked ? '<div class="booked-time">'+it.booked+'</div>' : '')+'</li>';
             }).join("")+'</ul>';
-            return '<div class="day-plan">'+header+items+'<div class="day-transport">'+day.transport+'</div></div>';
+            var svc = day.services
+              ? '<details class="svc"><summary>✓ Servizi inclusi ('+day.services.length+')</summary><ul>'+
+                day.services.map(function(x){ return '<li>'+x+'</li>'; }).join("")+'</ul></details>'
+              : '';
+            var note = day.note ? '<div class="pay-note">ℹ️ <strong>Nota:</strong> '+day.note+'</div>' : '';
+            var transport = day.transport ? '<div class="day-transport">'+day.transport+'</div>' : '';
+            return '<div class="day-plan">'+header+items+transport+svc+note+'</div>';
           }).join("")+
           '<div class="info-card"><div class="info-title">'+c.fareCost.title+'</div>'+
             '<div class="info-main">'+c.fareCost.main+'</div>'+
