@@ -939,7 +939,7 @@
           "Percorso a piedi nel centro storico"
         ]}
       ],
-      fareCost:{title:"💰 TOUR CITTÀ DEL MESSICO", main:"187,50 USD a persona | 3 giorni", total:"Totale gruppo: 750 USD (4 persone)", note:"I biglietti Casa Azul sono stati acquistati separatamente."},
+      fareCost:{title:"💰 TOUR CITTÀ DEL MESSICO", main:"9-11 gennaio 2027", total:"Totale: 750 €", pay:"💶 Da pagare sul posto in euro"},
       mangiare:[{t:"Mercado Roma",d:"un mix di proposte gastronomiche",q:"Mercado Roma, Ciudad de México"},
                 {t:"Taquerías del quartiere",d:"da scoprire dove si soggiorna",q:"tacos Roma Norte Ciudad de México"},
                 {t:"El Vilsito",d:"famoso per i tacos al pastor",q:"El Vilsito, Ciudad de México"},
@@ -1133,7 +1133,7 @@
       var fareTxt = c.fareByDay
         ? c.fareByDay.map(function(day){
             return day.date+" "+day.label+" "+(day.transport||"")+" "+day.items.map(function(it){return it.t+" "+(it.booked||"");}).join(" ")+" "+(day.services||[]).join(" ")+" "+(day.note||"");
-          }).join(" ")+" "+c.fareCost.title+" "+c.fareCost.main+" "+c.fareCost.total
+          }).join(" ")+" "+c.fareCost.title+" "+c.fareCost.main+" "+c.fareCost.total+" "+c.fareCost.pay
         : c.fare.map(function(x){return x.t+" "+x.d;}).join(" ");
       var mangiareTxt = c.mangiare.map(function(x){return x.t+" "+x.d;}).join(" ");
       var sapereTxt = c.sapere.join(" ");
@@ -1159,7 +1159,7 @@
           '<div class="info-card"><div class="info-title">'+c.fareCost.title+'</div>'+
             '<div class="info-main">'+c.fareCost.main+'</div>'+
             '<div class="info-line"><strong>'+c.fareCost.total+'</strong></div>'+
-            '<div class="info-line">'+c.fareCost.note+'</div></div>'
+            '<div class="info-line">'+c.fareCost.pay+'</div></div>'
         : '<ul>'+c.fare.map(function(x){
             return '<li><div class="place-row"><span class="place-text"><strong>'+x.t+'</strong> — '+x.d+'</span>'+mapBtn(x.q)+'</div></li>';
           }).join("")+'</ul>';
