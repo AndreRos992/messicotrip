@@ -235,6 +235,25 @@
   .pay-label{color:#5D6E76;}
   .pay-val{font-weight:600;color:var(--ink);text-align:right;}
   .pay-val.pay-amount{color:var(--teal-deep);font-size:.95rem;font-weight:700;}
+  .pay-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.72rem;}
+  .pay-table th{
+    text-align:left;font-size:.66rem;color:var(--teal-deep);
+    padding:3px 4px;border-bottom:2px solid var(--gold);
+  }
+  .pay-table td{
+    padding:4px;border-bottom:1px solid var(--sand-deep);vertical-align:top;
+    overflow-wrap:anywhere;line-height:1.3;
+  }
+  .pay-table th.amt,.pay-table td.amt{text-align:right;}
+  .pay-table td.amt{font-weight:700;color:var(--teal-deep);}
+  .pay-table .sub{display:block;margin-top:1px;font-size:.64rem;color:#5D6E76;}
+  .pay-table tr.deposit td{background:rgba(181,80,45,.08);border-top:2px dashed var(--clay);}
+  .sum-box{margin-top:8px;padding:8px 10px;border-radius:var(--radius-s);background:var(--sand-deep);border:1px solid var(--line);}
+  .sum-title{font-size:.72rem;font-weight:700;color:var(--teal-deep);margin-bottom:3px;}
+  .sum-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:.8rem;}
+  .sum-total{font-size:1rem;color:var(--clay-deep);}
+  .sum-deposit{background:rgba(181,80,45,.08);border:2px dashed var(--clay);}
+  .sum-group{margin-top:6px;font-size:.7rem;color:#5D6E76;text-align:right;}
   .pay-note{margin-top:8px;padding:8px 10px;border-radius:var(--radius-s);background:rgba(217,164,65,.16);font-size:.8rem;color:var(--ink);}
 
 
@@ -644,18 +663,7 @@
             <label><input type="checkbox" id="bankNotice"><span>Avviso banca effettuato per utilizzo carte in Messico</span></label>
           </div>
 
-          <div class="field">
-            <label>Cash disponibile (EUR)</label>
-            <input type="number" inputmode="decimal" min="0" step="1" id="moneyCash" placeholder="0" style="width:100%;padding:9px 10px;border-radius:var(--radius-s);border:1px solid var(--line);font-size:.95rem;background:#fff;">
-          </div>
-          <div class="field">
-            <label>Carta prepagata (EUR)</label>
-            <input type="number" inputmode="decimal" min="0" step="1" id="moneyPrepaid" placeholder="0" style="width:100%;padding:9px 10px;border-radius:var(--radius-s);border:1px solid var(--line);font-size:.95rem;background:#fff;">
-          </div>
-          <div class="field" style="margin-top:4px;">
-            <label>Totale budget disponibile</label>
-            <div class="val" id="moneyTotal" style="font-weight:700;color:var(--teal-deep);">€ 0</div>
-          </div>
+          <div id="resocontoPagamenti"></div>
 
           <div class="tips-card">
             <h4 class="tips-title">💰 Consigli Utili</h4>
@@ -841,7 +849,7 @@
       nextStop:{to:"Valladolid", mode:"🚗 Traghetto + auto"}},
     {key:"valladolid", name:"Valladolid", emoji:"⛪", dateRange:"03/01/2027 → 04/01/2027", nights:"1 notte", overview:"Cittadina coloniale, base perfetta per i cenotes dello Yucatán.",
       lodging:{name:"Casa Sílice Guesthouse", address:null, checkin:"03/01/2027", checkout:"04/01/2027", query:"Casa Sílice Guesthouse, Valladolid"},
-      payment:{methodIcon:"💵", methodLabel:"Metodo", method:"Pagamento in contanti", eur:65.67, mxn:1405.61},
+      payment:{methodIcon:"💵", methodLabel:"Metodo", method:"Pagamento in contanti", eur:65.67, mxn:1405.61, summaryPay:["Contanti sul posto"]},
       fare:[{t:"Cenote Zací",d:"proprio dentro il centro città",q:"Cenote Zací, Valladolid"},
             {t:"Calzada de los Frailes",d:"la strada coloniale più fotogenica",q:"Calzada de los Frailes, Valladolid"},
             {t:"Cenote Oxman",d:"cenote a cielo aperto con altalena sull'acqua, dentro una hacienda",q:"Cenote Oxman, Valladolid"},
@@ -857,7 +865,7 @@
       nextStop:{to:"Mérida", mode:"🚗 Circa 2 ore"}},
     {key:"merida", name:"Mérida", emoji:"🏛️", dateRange:"04/01/2027 → 06/01/2027", nights:"2 notti", overview:"Capitale culturale dello Yucatán, elegante e vivace.",
       lodging:{name:"Hotel Boutique La Mision De Fray Diego", address:null, checkin:"04/01/2027", checkout:"06/01/2027", query:"Hotel Boutique La Mision De Fray Diego, Mérida"},
-      payment:{methodIcon:"💵", methodLabel:"Metodo principale", method:"Pagamento in contanti", eur:214.65, mxn:4594.40, note:"Possibilità di pagamento anticipato online con Carta Andrea."},
+      payment:{methodIcon:"💵", methodLabel:"Metodo principale", method:"Pagamento in contanti", eur:214.65, mxn:4594.40, note:"Possibilità di pagamento anticipato online con Carta Andrea.", summaryPay:["Online","Carta Andrea"]},
       fare:[{t:"Paseo de Montejo",d:"il viale elegante della città",q:"Paseo de Montejo, Mérida"},
             {t:"Mercado Lucas de Gálvez",d:"il grande mercato coperto",q:"Mercado Lucas de Gálvez, Mérida"},
             {t:"Cenotes di Cuzamá",d:"escursione in carretto su rotaie",q:"Cenotes Cuzamá"},
@@ -1244,9 +1252,64 @@
   }
 
   /* ---------------- RENDER: PRENOTAZIONI ALLOGGI (riepilogo) ---------------- */
-  function fmtNum(n){
-    var parts = n.toFixed(2).split(".");
-    return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + parts[1];
+  function fmtNum(n, d){
+    d = (d === undefined) ? 2 : d;
+    var parts = n.toFixed(d).split(".");
+    var g = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return parts[1] ? g + "," + parts[1] : g;
+  }
+  /* Resoconto pagamenti: hotel da cities[].payment, qui solo le voci aggiuntive */
+  var GROUP_SIZE = 4;
+  var extraPayments = [
+    {name:"Tour guidati Città del Messico", sub:"9-10-11 gennaio 2027 · "+GROUP_SIZE+" partecipanti", perPerson:true, amount:750, cur:"EUR", pay:["Sul posto in euro"]},
+    {name:"Transfer Aeroporto Cancún → Puerto Juárez", amount:700, cur:"MXN", pay:["Sul posto in pesos"]},
+    {name:"Noleggio auto Fasttour", amount:9200, cur:"MXN", pay:["Da effettuare","Modalità non ancora specificata"]},
+    {name:"Cauzione noleggio auto Fasttour", sub:"Non conteggiare come spesa definitiva", amount:250, cur:"EUR", deposit:true, pay:["Deposito cauzionale","Modalità da confermare"]}
+  ];
+  function fmtAmt(n, cur){
+    return cur === "EUR" ? fmtNum(n)+" €" : fmtNum(n, Number.isInteger(n) ? 0 : 2)+" MXN";
+  }
+  function renderResoconto(){
+    var rows = cities.map(function(c){
+      var p = c.payment;
+      var lodgingName = c.lodging.name + (c.lodging.name.indexOf(c.name) === -1 ? " - "+c.name : "");
+      return {name:lodgingName, amount:p.eur, cur:"EUR", pay:p.summaryPay || (p.date ? [p.date, p.method] : [p.method])};
+    }).concat(extraPayments);
+
+    var eur = 0, mxn = 0, deposit = 0;
+    rows.forEach(function(r){
+      if(r.deposit) deposit += r.amount;
+      else if(r.cur === "EUR") eur += r.amount;
+      else mxn += r.amount;
+    });
+
+    var body = rows.map(function(r){
+      var sub = r.sub ? '<span class="sub">'+r.sub+'</span>' : '';
+      if(r.perPerson) sub += '<span class="sub">Quota individuale: '+fmtAmt(r.amount / GROUP_SIZE, r.cur)+'</span>';
+      return '<tr'+(r.deposit ? ' class="deposit"' : '')+'>'+
+        '<td>'+r.name+sub+'</td>'+
+        '<td class="amt">'+fmtAmt(r.amount, r.cur)+'</td>'+
+        '<td>'+r.pay.join('<br>')+'</td></tr>';
+    }).join("");
+
+    function sumBox(title, total, each){
+      return '<div class="sum-box"><div class="sum-title">'+title+'</div>'+
+        '<div class="sum-line"><span>Totale</span><strong class="sum-total">'+total+'</strong></div>'+
+        '<div class="sum-line"><span>Quota per persona</span><strong>'+each+'</strong></div></div>';
+    }
+
+    document.getElementById("resocontoPagamenti").innerHTML =
+      '<div class="pay-card">'+
+        '<div class="pay-title">💰 RESOCONTO PAGAMENTI VIAGGIO</div>'+
+        '<table class="pay-table"><colgroup><col style="width:44%"><col style="width:24%"><col style="width:32%"></colgroup>'+
+          '<thead><tr><th>Struttura / Servizio</th><th class="amt">Importo</th><th>Pagamento</th></tr></thead>'+
+          '<tbody>'+body+'</tbody></table>'+
+        sumBox('💶 SPESE IN EURO', fmtAmt(eur,"EUR"), fmtAmt(eur / GROUP_SIZE,"EUR"))+
+        sumBox('🇲🇽 SPESE IN PESOS', fmtAmt(mxn,"MXN"), fmtAmt(mxn / GROUP_SIZE,"MXN"))+
+        '<div class="sum-box sum-deposit"><div class="sum-title">🔐 CAUZIONE AUTO</div>'+
+          '<div class="sum-line"><strong>'+fmtAmt(deposit,"EUR")+'</strong><span>separati dalle spese</span></div></div>'+
+        '<div class="sum-group">Gruppo: '+GROUP_SIZE+' persone</div>'+
+      '</div>';
   }
   function paymentHtml(p){
     var rows = '';
@@ -1375,21 +1438,7 @@
   }
 
   /* ---------------- SOLDI E PAGAMENTI ---------------- */
-  function initMoney(){
-    var cashInput = document.getElementById("moneyCash");
-    var prepaidInput = document.getElementById("moneyPrepaid");
-    var totalBox = document.getElementById("moneyTotal");
-    cashInput.value = ls_get("money_cash", "");
-    prepaidInput.value = ls_get("money_prepaid", "");
-    function updateTotal(){
-      var cash = parseFloat(cashInput.value) || 0;
-      var prepaid = parseFloat(prepaidInput.value) || 0;
-      totalBox.textContent = "€ " + (cash + prepaid).toLocaleString("it-IT");
-    }
-    cashInput.addEventListener("input", function(){ ls_set("money_cash", cashInput.value); updateTotal(); });
-    prepaidInput.addEventListener("input", function(){ ls_set("money_prepaid", prepaidInput.value); updateTotal(); });
-    updateTotal();
-
+  function initBankNotice(){
     var bankCb = document.getElementById("bankNotice");
     bankCb.checked = ls_get("money_bank_notice", false);
     bankCb.addEventListener("change", function(){ ls_set("money_bank_notice", bankCb.checked); });
@@ -1486,10 +1535,11 @@
   renderItinerary();
   renderCenotes();
   renderLodging();
+  renderResoconto();
   renderPacking();
   renderFoodFilters();
   renderFoodGrid();
-  initMoney();
+  initBankNotice();
   initBaggage();
 
 })();
